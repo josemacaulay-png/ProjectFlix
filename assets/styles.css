@@ -1,0 +1,212 @@
+:root{
+  --bg: #141414;
+  --card: #1f1f1f;
+  --text: #e6e6e6;
+  --muted: #b3b3b3;
+  --accent: #e50914;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%, #0f0f0f 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Suaviza a transição entre temas */
+body{ transition: background-color .2s ease, color .2s ease }
+
+/* Tema claro: aplicado quando body possui data-theme="light" */
+body[data-theme="light"]{
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #111217;
+  --muted: #555b61;
+  --accent: #e50914;
+}
+
+main{
+  max-width:980px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.page-header{ text-align:center }
+.page-header h1{
+  font-size:2.4rem;
+  font-weight:700;
+  margin:0 0 24px 0;
+  color:var(--text);
+}
+
+.header-top{ display:flex; align-items:center; gap:16px }
+.header-top h1{ margin:0 }
+
+/* Estilo do botão de alternância de tema */
+#theme-toggle{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text);
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:1.1rem;
+}
+
+#theme-toggle{
+  transition:transform .14s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.06);
+  position:fixed;
+  top:16px;
+  right:16px;
+  z-index:9999;
+  padding:8px 10px;
+}
+
+#theme-toggle:hover{ transform:translateY(-2px) }
+
+#theme-toggle[aria-pressed="true"]{ box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+
+/* Ajuste visual no tema claro */
+body[data-theme="light"] #theme-toggle{ border-color:rgba(0,0,0,0.08); color:var(--text) }
+
+/* Menor espaçamento em telas pequenas para não atrapalhar**/ 
+@media (max-width:480px){
+  #theme-toggle{ top:10px; right:10px; padding:6px 8px; font-size:1rem }
+}
+
+/* Lista de perfis: flex com flex-basis para responsividade */
+.profiles{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Quando colocamos a lista ordenada dentro da lista não ordenada, aplicar os mesmos estilos à ol */
+.profiles-ordered{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  justify-content:center;
+  align-items:center;
+}
+
+.profile{ /* controla a largura de cada item */
+  flex:0 1 110px; /* reduzido para visual semelhante ao Netflix */
+  display:flex;
+  justify-content:center;
+}
+
+/* Aplica estilos tanto para botões antigos quanto para os links de perfil */
+.profile-button,
+.profile-link{
+  width:auto;
+  background:transparent;
+  border:0;
+  color:inherit;
+  text-align:center;
+  cursor:pointer;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+}
+
+.profile-button img,
+.profile-link img{
+  width:96px;
+  height:96px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
+  transition:transform .18s ease, box-shadow .18s ease;
+  background:var(--card);
+}
+
+.profile-button:hover img,
+.profile-button:focus img,
+.profile-link:hover img,
+.profile-link:focus img{
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 14px 30px rgba(0,0,0,0.6);
+}
+
+.profile-button.selected img,
+.profile-link.selected img{
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 0 0 4px rgba(255,255,255,0.95), 0 14px 30px rgba(0,0,0,0.6);
+  border-radius:12px;
+}
+
+.profile-button.selected .profile-name,
+.profile-link.selected .profile-name{ color:#ffffff }
+
+.profile-name{
+  display:block;
+  font-size:0.95rem;
+  color:var(--muted);
+}
+
+.profile-button:focus{ outline: none }
+.profile-link:focus{ outline: none }
+.profile-button:focus-visible,
+.profile-link:focus-visible{ outline:3px solid rgba(229,9,20,0.18); border-radius:10px }
+
+/* Mobile (smartphones) */
+@media (max-width:480px){
+  main{ padding:0 12px }
+  .profiles{ gap:12px }
+  .profile{ flex:0 1 84px }
+  .profile-button img,
+  .profile-link img{ width:72px; height:72px }
+  .page-header h1{ font-size:1.6rem }
+  .profile-name{ font-size:.9rem }
+}
+
+/* Small tablets / large phones */
+@media (min-width:481px) and (max-width:899px){
+  .profile{ flex:0 1 100px }
+  .profile-button img,
+  .profile-link img{ width:96px; height:96px }
+  .page-header h1{ font-size:2rem }
+}
+
+ul {
+  gap: 4rem;
+  /* aumenta o espaçamento entre os itens da lista */
+}
+
+/* Desktop and large screens */
+@media (min-width:900px){
+  .profile-button img,
+  .profile-link img{ width:120px; height:120px }
+  .page-header h1{ font-size:3rem }
+}
+
+footer{
+  margin-top:48px;
+  color:var(--muted);
+  font-size:.9rem;
+  text-align:center;
+}
